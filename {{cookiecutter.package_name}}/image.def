@@ -1,6 +1,9 @@
 Bootstrap: docker
 From: alpine:latest
 
+%files
+    apps /apps
+
 %post
     apk update
     apk upgrade
@@ -11,3 +14,5 @@ From: alpine:latest
 
     cp /root/.local/bin/uv /usr/local/bin/uv
     chmod +x /usr/local/bin/uv
+
+    chmod 777 /apps
